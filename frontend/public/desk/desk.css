@@ -151,3 +151,154 @@ body {
   --accent: #574683;
   background: #f4f1f6;
 }
+
+/* ===== 摘录复制与摘录清单 ===== */
+.preserve-lines {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.feedback-original {
+  margin: 0.35em 0;
+  line-height: 1.75;
+  background: #fbfafd;
+  border-left: 3px solid var(--accent);
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+}
+.copy-controls {
+  margin-top: 8px;
+}
+.copy-btn {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+.copy-status {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  border-radius: 6px;
+  padding: 0;
+  color: var(--muted);
+}
+.copy-status-info { color: #4b5563; }
+.copy-status-ok {
+  color: #166534;
+  background: #e7f6ec;
+  padding: 6px 10px;
+}
+.copy-status-warn {
+  color: #991b1b;
+  background: #fdecec;
+  padding: 6px 10px;
+}
+.copy-fallback {
+  margin-top: 8px;
+  border: 1px dashed #b45309;
+  background: #fffbeb;
+  border-radius: 8px;
+  padding: 10px;
+}
+.fallback-hint {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #92400e;
+  line-height: 1.6;
+}
+.fallback-text {
+  width: 100%;
+  min-height: 96px;
+  border: 1px solid #d6b27a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  background: #fff;
+  color: var(--ink);
+}
+.fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+button.small {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 12px;
+}
+.registry-desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+.registry-material {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: #fbfafd;
+}
+.registry-material-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.excerpt-id {
+  font-family: ui-monospace, "IBM Plex Mono", monospace;
+  background: #ece7f6;
+  color: #4c3a78;
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 12px;
+}
+.source-number { color: #2c2150; }
+.badge {
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.badge-ok { background: #dcfce7; color: #166534; }
+.badge-warn { background: #fef3c7; color: #92400e; }
+.badge-muted { background: #e5e7eb; color: #4b5563; }
+.registry-material-text {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.75;
+  max-height: 220px;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.registry-material-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  word-break: break-all;
+}
+.receipt-details {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.receipt-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.receipt-list li {
+  border-top: 1px solid var(--line);
+  padding: 5px 0;
+  font-size: 12px;
+  color: var(--muted);
+  word-break: break-all;
+}

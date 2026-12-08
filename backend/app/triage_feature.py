@@ -11,6 +11,14 @@ import sqlite3
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+from app.scenario_fixtures import (
+    DUP_TEXT,
+    JIA_SIGNED_TEXT,
+    MARKER_TEXT,
+    TRIAGE_FIXTURE_IDS,
+    YI_CORRECTION_TEXT,
+)
+
 router = APIRouter(prefix="/api/triage", tags=["情感分类"])
 
 # 情感分类样本库：涵盖不同行业的真实舆情表述
@@ -79,6 +87,31 @@ def connect():
         "confidence_correction REAL)"
     )
     return db
+
+
+def bootstrap_fixtures() -> None:
+    """写入摘录复制场景的固定近期反馈（固定编号，INSERT OR IGNORE 幂等）。
+
+    这些记录与标注反馈模块、摘录清单使用同一份原文，保证研判台各入口
+    复制出的文字逐字一致；复制接口本身不经过这里的预测/复核写路径。
+    """
+    fixtures = [
+        (TRIAGE_FIXTURE_IDS["marker"], MARKER_TEXT, "负面", 0.42, "用户投诉产品质量问题，退货率大幅增加"),
+        (TRIAGE_FIXTURE_IDS["dup_a"], DUP_TEXT, "负面", 0.38, "产品缺陷导致安全事故公司紧急召回"),
+        (TRIAGE_FIXTURE_IDS["dup_b"], DUP_TEXT, "负面", 0.38, "产品缺陷导致安全事故公司紧急召回"),
+        (TRIAGE_FIXTURE_IDS["jia"], JIA_SIGNED_TEXT, "负面", 0.31, "数据泄露事件引发公众担忧和信任危机"),
+        (TRIAGE_FIXTURE_IDS["yi"], YI_CORRECTION_TEXT, "负面", 0.33, "客服投诉激增处理缓慢用户强烈不满"),
+    ]
+    with closing(connect()) as db, db:
+        for item_id, text, suggested, score, example in fixtures:
+            db.execute(
+                "INSERT OR IGNORE INTO feedback(id,text,suggested,score,example,reviewed,"
+                "confidence_correction) VALUES(?,?,?,?,?,NULL,NULL)",
+                (item_id, text, suggested, score, example),
+            )
+
+
+bootstrap_fixtures()
 
 
 def tokens(text):

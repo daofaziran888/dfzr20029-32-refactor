@@ -3,6 +3,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from app.scenario_fixtures import (
+    DUP_TEXT,
+    JIA_SIGNED_TEXT,
+    MARKER_TEXT,
+    YI_CORRECTION_TEXT,
+)
+
 SEED_ROWS: dict[str, list[dict[str, Any]]] = {
     "source": [
         {"id": 1, "status": "已确认", "pending": False, "abnormal": False,
@@ -229,6 +236,27 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
         {"id": 2, "status": "待确认", "pending": True, "abnormal": False,
          "舆情编号": "INBOX-0003", "原始预测": "负面", "人工标注": "待确认",
          "标注人": "孙丽", "标注日期": "2026-12-02", "是否训练集": "否", "备注": "需核实后标注"},
+        # 摘录复制场景固定样例：反馈原文保留换行与字面格式标记，复制按钮按行号取这段原文。
+        {"id": 3, "status": "待确认", "pending": True, "abnormal": False,
+         "舆情编号": "INBOX-0007", "原始预测": "负面", "人工标注": "待核实",
+         "标注人": "值班台", "标注日期": "2026-12-08", "是否训练集": "否",
+         "备注": "含字面格式标记的历史反馈，原文见「反馈原文」", "反馈原文": MARKER_TEXT},
+        {"id": 4, "status": "待确认", "pending": True, "abnormal": False,
+         "舆情编号": "INBOX-0008", "原始预测": "负面", "人工标注": "待确认",
+         "标注人": "值班台", "标注日期": "2026-12-08", "是否训练集": "否",
+         "备注": "与标注记录 #5 的预测原文完全相同", "反馈原文": DUP_TEXT},
+        {"id": 5, "status": "草稿", "pending": True, "abnormal": False,
+         "舆情编号": "INBOX-0009", "原始预测": "负面", "人工标注": "",
+         "标注人": "值班台", "标注日期": "2026-12-08", "是否训练集": "否",
+         "备注": "与标注记录 #4 的预测原文完全相同", "反馈原文": DUP_TEXT},
+        {"id": 6, "status": "已确认", "pending": False, "abnormal": False,
+         "舆情编号": "INBOX-0007", "原始预测": "负面", "人工标注": "负面",
+         "标注人": "甲", "标注日期": "2026-12-07", "是否训练集": "是",
+         "备注": "甲的已签段，可独立作为证据", "反馈原文": JIA_SIGNED_TEXT},
+        {"id": 7, "status": "待确认", "pending": True, "abnormal": False,
+         "舆情编号": "INBOX-0007", "原始预测": "负面", "人工标注": "更正",
+         "标注人": "乙", "标注日期": "2026-12-08", "是否训练集": "否",
+         "备注": "乙的更正段（最新版本），可独立作为证据", "反馈原文": YI_CORRECTION_TEXT},
     ],
     "retrain": [
         {"id": 1, "status": "已确认", "pending": False, "abnormal": False,
